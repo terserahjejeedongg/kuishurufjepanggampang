@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kuis Huruf Jepang — Hiragana &amp; Katakana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-color: #f7f6f2;
+      --dot-color: #e2e0d8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent-red: #dc2626;
+      --accent-red-soft: #fef2f2;
+      --accent-emerald: #059669;
+      --accent-emerald-soft: #ecfdf5;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Typography classes for Japanese Kana */
+    .font-ud {
+      font-family: 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      font-weight: 400;
+    }
+
+    .font-textbook {
+      font-family: 'Klee One', 'Hiragino Maru Gothic ProN', serif;
+      font-weight: 400;
+    }
+
+    .font-mincho {
+      font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      font-weight: 400;
+    }
+
+    /* ==================== START SCREEN ==================== */
+    .header-hero {
+      text-align: center;
+      padding: 20px 12px 8px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .header-hero h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .header-hero p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .mode-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .mode-card:hover {
+        border-color: var(--accent-red);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+      }
+    }
+
+    .mode-card:active {
+      transform: scale(0.985);
+    }
+
+    .mode-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mode-jp {
+      font-family: 'BIZ UDPGothic', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .mode-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .mode-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .mode-arrow {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* ==================== QUIZ SCREEN ==================== */
+    .top-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-back {
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-back:hover {
+        background: #e2e8f0;
+      }
+    }
+
+    .btn-back:active {
+      transform: scale(0.96);
+    }
+
+    .mode-pill {
+      font-family: 'BIZ UDPGothic', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 155px;
+    }
+
+    .stat-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stat-score {
+      color: var(--accent-emerald);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-red);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .font-switcher {
+      display: inline-flex;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      margin-bottom: 16px;
+    }
+
+    .font-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .font-btn.active {
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .kana-stage {
+      min-height: 136px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+    }
+
+    .kana-char {
+      font-size: clamp(4.1rem, 16vw, 5.5rem);
+      line-height: 1.25;
+      color: #0f172a;
+      white-space: nowrap;
+      user-select: none;
+      letter-spacing: 0.02em;
+    }
+
+    .question-hint {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* 6 Answer Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 60px;
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.1s ease, background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    /* ONLY enable hover styles on devices with a real mouse pointer (prevents iOS sticky hover) */
+    @media (hover: hover) and (pointer: fine) {
+      .option-btn:not(:disabled):hover {
+        background-color: #f8fafc;
+        border-color: #94a3b8;
+        transform: translateY(-1px);
+      }
+    }
+
+    .option-btn:not(:disabled):active {
+      transform: scale(0.97);
+      background-color: #f1f5f9;
+    }
+
+    .option-btn:focus {
+      outline: none;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--accent-emerald-soft) !important;
+      border-color: var(--accent-emerald) !important;
+      color: #065f46 !important;
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--accent-red-soft) !important;
+      border-color: var(--accent-red) !important;
+      color: #991b1b !important;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* ==================== RESULT SCREEN ==================== */
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .result-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .score-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .score-item-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .score-item-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .score-item-val.emerald {
+      color: var(--accent-emerald);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent-red);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 18px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    /* Mistakes Review Section */
+    .mistakes-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mistakes-header {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .mistakes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mistake-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .mistake-kana {
+      font-size: 1.5rem;
+      color: var(--text-main);
+      min-width: 64px;
+    }
+
+    .mistake-detail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .tag-wrong {
+      color: var(--accent-red);
+      text-decoration: line-through;
+    }
+
+    .tag-right {
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <!-- ==================== 1. MENU PILIHAN MODE ==================== -->
+    <section id="screen-start">
+      <div class="header-hero">
+        <div class="badge-pill">#rodokminggirboloo</div>
+        <h1>Jepang Gampang</h1>
+        <p><strong>Pilih mode permainan di bawah ini.</strong></p>
+      </div>
+
+      <div class="mode-list">
+        <button type="button" class="mode-card" data-mode="hiragana">
+          <div class="mode-info">
+            <span class="mode-jp">ひらがな</span>
+            <span class="mode-sub">Mode 1 • Hiragana (45 Soal)</span>
+            <span class="mode-desc">Hanya Hiragana.</span>
+          </div>
+          <div class="mode-arrow">→</div>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="katakana">
+          <div class="mode-info">
+            <span class="mode-jp">カタカナ</span>
+            <span class="mode-sub">Mode 2 • Katakana (45 Soal)</span>
+            <span class="mode-desc">Hanya Katakana.</span>
+          </div>
+          <div class="mode-arrow">→</div>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="mixed">
+          <div class="mode-info">
+            <span class="mode-jp">ひらがな + カタカナ</span>
+            <span class="mode-sub">Mode 3 • Campuran (45 Soal)</span>
+            <span class="mode-desc">Gabungan acak dari Hiragana + Katakana.</span>
+          </div>
+          <div class="mode-arrow">→</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LAYAR KUIS ==================== -->
+    <section id="screen-quiz" class="hidden">
+      <div class="top-bar">
+        <div class="top-bar-row">
+          <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
+            <button type="button" id="btn-back-menu" class="btn-back">← Menu</button>
+            <span id="quiz-mode-badge" class="mode-pill">ひらがな</span>
+          </div>
+          <div class="stat-group">
+            <span id="quiz-counter">Soal 1 / 45</span>
+            <span class="stat-score">Benar: <span id="quiz-score">0</span></span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="quiz-progress" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="font-switcher" role="group" aria-label="Pilih gaya huruf">
+          <button type="button" class="font-btn active" data-font="ud">Mode 1</button>
+          <button type="button" class="font-btn" data-font="textbook">Mode 2</button>
+          <button type="button" class="font-btn" data-font="mincho">Mode 3</button>
+        </div>
+
+        <div class="kana-stage">
+          <div id="kana-display" class="kana-char font-ud">あ</div>
+        </div>
+
+        <div class="question-hint">Pilih pelafalan romaji yang tepat di bawah ini</div>
+      </div>
+
+      <div id="options-grid" class="options-grid"></div>
+    </section>
+
+    <!-- ==================== 3. LAYAR HASIL AKHIR ==================== -->
+    <section id="screen-result" class="hidden">
+      <div class="result-card">
+        <div class="badge-pill" id="result-badge">🎉 Kuis Selesai</div>
+        <h2 class="result-title" id="result-heading">Hasil Latihan Anda</h2>
+        <p class="result-subtitle" id="result-mode-name">Mode: ひらがな (Hiragana)</p>
+
+        <div class="score-box">
+          <div>
+            <div class="score-item-label">Skor Benar</div>
+            <div class="score-item-val emerald" id="final-score">0 / 45</div>
+          </div>
+          <div>
+            <div class="score-item-label">Akurasi</div>
+            <div class="score-item-val" id="final-accuracy">0%</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-retry" class="btn-primary">Main Lagi (Mode Ini)</button>
+          <button type="button" id="btn-home" class="btn-secondary">Pilih Mode Lain</button>
+        </div>
+      </div>
+
+      <div id="mistakes-section" class="mistakes-card hidden">
+        <div class="mistakes-header">Huruf yang Perlu Dipelajari Lagi (<span id="mistake-count">0</span>)</div>
+        <div id="mistakes-list" class="mistakes-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TOTAL_QUESTIONS = 45;
+      const OPTIONS_PER_QUESTION = 6;
+
+      // ==================== DATABASE HURUF LENGKAP ====================
+      const HIRAGANA_DATA = [
+        // Seion (46)
+        { kana: "あ", romaji: "a", group: "HIRAGANA • SEION" },
+        { kana: "い", romaji: "i", group: "HIRAGANA • SEION" },
+        { kana: "う", romaji: "u", group: "HIRAGANA • SEION" },
+        { kana: "え", romaji: "e", group: "HIRAGANA • SEION" },
+        { kana: "お", romaji: "o", group: "HIRAGANA • SEION" },
+        { kana: "か", romaji: "ka", group: "HIRAGANA • SEION" },
+        { kana: "き", romaji: "ki", group: "HIRAGANA • SEION" },
+        { kana: "く", romaji: "ku", group: "HIRAGANA • SEION" },
+        { kana: "け", romaji: "ke", group: "HIRAGANA • SEION" },
+        { kana: "こ", romaji: "ko", group: "HIRAGANA • SEION" },
+        { kana: "さ", romaji: "sa", group: "HIRAGANA • SEION" },
+        { kana: "し", romaji: "shi", group: "HIRAGANA • SEION" },
+        { kana: "す", romaji: "su", group: "HIRAGANA • SEION" },
+        { kana: "せ", romaji: "se", group: "HIRAGANA • SEION" },
+        { kana: "そ", romaji: "so", group: "HIRAGANA • SEION" },
+        { kana: "た", romaji: "ta", group: "HIRAGANA • SEION" },
+        { kana: "ち", romaji: "chi", group: "HIRAGANA • SEION" },
+        { kana: "つ", romaji: "tsu", group: "HIRAGANA • SEION" },
+        { kana: "て", romaji: "te", group: "HIRAGANA • SEION" },
+        { kana: "と", romaji: "to", group: "HIRAGANA • SEION" },
+        { kana: "な", romaji: "na", group: "HIRAGANA • SEION" },
+        { kana: "に", romaji: "ni", group: "HIRAGANA • SEION" },
+        { kana: "ぬ", romaji: "nu", group: "HIRAGANA • SEION" },
+        { kana: "ね", romaji: "ne", group: "HIRAGANA • SEION" },
+        { kana: "の", romaji: "no", group: "HIRAGANA • SEION" },
+        { kana: "は", romaji: "ha", group: "HIRAGANA • SEION" },
+        { kana: "ひ", romaji: "hi", group: "HIRAGANA • SEION" },
+        { kana: "ふ", romaji: "fu", group: "HIRAGANA • SEION" },
+        { kana: "へ", romaji: "he", group: "HIRAGANA • SEION" },
+        { kana: "ほ", romaji: "ho", group: "HIRAGANA • SEION" },
+        { kana: "ま", romaji: "ma", group: "HIRAGANA • SEION" },
+        { kana: "み", romaji: "mi", group: "HIRAGANA • SEION" },
+        { kana: "む", romaji: "mu", group: "HIRAGANA • SEION" },
+        { kana: "め", romaji: "me", group: "HIRAGANA • SEION" },
+        { kana: "も", romaji: "mo", group: "HIRAGANA • SEION" },
+        { kana: "や", romaji: "ya", group: "HIRAGANA • SEION" },
+        { kana: "ゆ", romaji: "yu", group: "HIRAGANA • SEION" },
+        { kana: "よ", romaji: "yo", group: "HIRAGANA • SEION" },
+        { kana: "ら", romaji: "ra", group: "HIRAGANA • SEION" },
+        { kana: "り", romaji: "ri", group: "HIRAGANA • SEION" },
+        { kana: "る", romaji: "ru", group: "HIRAGANA • SEION" },
+        { kana: "れ", romaji: "re", group: "HIRAGANA • SEION" },
+        { kana: "ろ", romaji: "ro", group: "HIRAGANA • SEION" },
+        { kana: "わ", romaji: "wa", group: "HIRAGANA • SEION" },
+        { kana: "を", romaji: "wo", group: "HIRAGANA • SEION" },
+        { kana: "ん", romaji: "n", group: "HIRAGANA • SEION" },
+
+        // Dakuon & Handakuon (25)
+        { kana: "が", romaji: "ga", group: "HIRAGANA • DAKUON" },
+        { kana: "ぎ", romaji: "gi", group: "HIRAGANA • DAKUON" },
+        { kana: "ぐ", romaji: "gu", group: "HIRAGANA • DAKUON" },
+        { kana: "げ", romaji: "ge", group: "HIRAGANA • DAKUON" },
+        { kana: "ご", romaji: "go", group: "HIRAGANA • DAKUON" },
+        { kana: "ざ", romaji: "za", group: "HIRAGANA • DAKUON" },
+        { kana: "じ", romaji: "ji", group: "HIRAGANA • DAKUON" },
+        { kana: "ず", romaji: "zu", group: "HIRAGANA • DAKUON" },
+        { kana: "ぜ", romaji: "ze", group: "HIRAGANA • DAKUON" },
+        { kana: "ぞ", romaji: "zo", group: "HIRAGANA • DAKUON" },
+        { kana: "だ", romaji: "da", group: "HIRAGANA • DAKUON" },
+        { kana: "ぢ", romaji: "ji", group: "HIRAGANA • DAKUON" },
+        { kana: "づ", romaji: "zu", group: "HIRAGANA • DAKUON" },
+        { kana: "で", romaji: "de", group: "HIRAGANA • DAKUON" },
+        { kana: "ど", romaji: "do", group: "HIRAGANA • DAKUON" },
+        { kana: "ば", romaji: "ba", group: "HIRAGANA • DAKUON" },
+        { kana: "び", romaji: "bi", group: "HIRAGANA • DAKUON" },
+        { kana: "ぶ", romaji: "bu", group: "HIRAGANA • DAKUON" },
+        { kana: "べ", romaji: "be", group: "HIRAGANA • DAKUON" },
+        { kana: "ぼ", romaji: "bo", group: "HIRAGANA • DAKUON" },
+        { kana: "ぱ", romaji: "pa", group: "HIRAGANA • HANDAKUON" },
+        { kana: "ぴ", romaji: "pi", group: "HIRAGANA • HANDAKUON" },
+        { kana: "ぷ", romaji: "pu", group: "HIRAGANA • HANDAKUON" },
+        { kana: "ぺ", romaji: "pe", group: "HIRAGANA • HANDAKUON" },
+        { kana: "ぽ", romaji: "po", group: "HIRAGANA • HANDAKUON" },
+
+        // Yoon (36)
+        { kana: "きゃ", romaji: "kya", group: "HIRAGANA • YOON" },
+        { kana: "きゅ", romaji: "kyu", group: "HIRAGANA • YOON" },
+        { kana: "きょ", romaji: "kyo", group: "HIRAGANA • YOON" },
+        { kana: "しゃ", romaji: "sha", group: "HIRAGANA • YOON" },
+        { kana: "しゅ", romaji: "shu", group: "HIRAGANA • YOON" },
+        { kana: "しょ", romaji: "sho", group: "HIRAGANA • YOON" },
+        { kana: "ちゃ", romaji: "cha", group: "HIRAGANA • YOON" },
+        { kana: "ちゅ", romaji: "chu", group: "HIRAGANA • YOON" },
+        { kana: "ちょ", romaji: "cho", group: "HIRAGANA • YOON" },
+        { kana: "にゃ", romaji: "nya", group: "HIRAGANA • YOON" },
+        { kana: "にゅ", romaji: "nyu", group: "HIRAGANA • YOON" },
+        { kana: "にょ", romaji: "nyo", group: "HIRAGANA • YOON" },
+        { kana: "ひゃ", romaji: "hya", group: "HIRAGANA • YOON" },
+        { kana: "ひゅ", romaji: "hyu", group: "HIRAGANA • YOON" },
+        { kana: "ひょ", romaji: "hyo", group: "HIRAGANA • YOON" },
+        { kana: "みゃ", romaji: "mya", group: "HIRAGANA • YOON" },
+        { kana: "みゅ", romaji: "myu", group: "HIRAGANA • YOON" },
+        { kana: "みょ", romaji: "myo", group: "HIRAGANA • YOON" },
+        { kana: "りゃ", romaji: "rya", group: "HIRAGANA • YOON" },
+        { kana: "りゅ", romaji: "ryu", group: "HIRAGANA • YOON" },
+        { kana: "りょ", romaji: "ryo", group: "HIRAGANA • YOON" },
+        { kana: "ぎゃ", romaji: "gya", group: "HIRAGANA • YOON" },
+        { kana: "ぎゅ", romaji: "gyu", group: "HIRAGANA • YOON" },
+        { kana: "ぎょ", romaji: "gyo", group: "HIRAGANA • YOON" },
+        { kana: "じゃ", romaji: "ja", group: "HIRAGANA • YOON" },
+        { kana: "じゅ", romaji: "ju", group: "HIRAGANA • YOON" },
+        { kana: "じょ", romaji: "jo", group: "HIRAGANA • YOON" },
+        { kana: "ぢゃ", romaji: "ja", group: "HIRAGANA • YOON" },
+        { kana: "ぢゅ", romaji: "ju", group: "HIRAGANA • YOON" },
+        { kana: "ぢょ", romaji: "jo", group: "HIRAGANA • YOON" },
+        { kana: "びゃ", romaji: "bya", group: "HIRAGANA • YOON" },
+        { kana: "びゅ", romaji: "byu", group: "HIRAGANA • YOON" },
+        { kana: "びょ", romaji: "byo", group: "HIRAGANA • YOON" },
+        { kana: "ぴゃ", romaji: "pya", group: "HIRAGANA • YOON" },
+        { kana: "ぴゅ", romaji: "pyu", group: "HIRAGANA • YOON" },
+        { kana: "ぴょ", romaji: "pyo", group: "HIRAGANA • YOON" }
+      ];
+
+      const KATAKANA_DATA = [
+        // Seion (46)
+        { kana: "ア", romaji: "a", group: "KATAKANA • SEION" },
+        { kana: "イ", romaji: "i", group: "KATAKANA • SEION" },
+        { kana: "ウ", romaji: "u", group: "KATAKANA • SEION" },
+        { kana: "エ", romaji: "e", group: "KATAKANA • SEION" },
+        { kana: "オ", romaji: "o", group: "KATAKANA • SEION" },
+        { kana: "カ", romaji: "ka", group: "KATAKANA • SEION" },
+        { kana: "キ", romaji: "ki", group: "KATAKANA • SEION" },
+        { kana: "ク", romaji: "ku", group: "KATAKANA • SEION" },
+        { kana: "ケ", romaji: "ke", group: "KATAKANA • SEION" },
+        { kana: "コ", romaji: "ko", group: "KATAKANA • SEION" },
+        { kana: "サ", romaji: "sa", group: "KATAKANA • SEION" },
+        { kana: "シ", romaji: "shi", group: "KATAKANA • SEION" },
+        { kana: "ス", romaji: "su", group: "KATAKANA • SEION" },
+        { kana: "セ", romaji: "se", group: "KATAKANA • SEION" },
+        { kana: "ソ", romaji: "so", group: "KATAKANA • SEION" },
+        { kana: "タ", romaji: "ta", group: "KATAKANA • SEION" },
+        { kana: "チ", romaji: "chi", group: "KATAKANA • SEION" },
+        { kana: "ツ", romaji: "tsu", group: "KATAKANA • SEION" },
+        { kana: "テ", romaji: "te", group: "KATAKANA • SEION" },
+        { kana: "ト", romaji: "to", group: "KATAKANA • SEION" },
+        { kana: "ナ", romaji: "na", group: "KATAKANA • SEION" },
+        { kana: "ニ", romaji: "ni", group: "KATAKANA • SEION" },
+        { kana: "ヌ", romaji: "nu", group: "KATAKANA • SEION" },
+        { kana: "ネ", romaji: "ne", group: "KATAKANA • SEION" },
+        { kana: "ノ", romaji: "no", group: "KATAKANA • SEION" },
+        { kana: "ハ", romaji: "ha", group: "KATAKANA • SEION" },
+        { kana: "ヒ", romaji: "hi", group: "KATAKANA • SEION" },
+        { kana: "フ", romaji: "fu", group: "KATAKANA • SEION" },
+        { kana: "ヘ", romaji: "he", group: "KATAKANA • SEION" },
+        { kana: "ホ", romaji: "ho", group: "KATAKANA • SEION" },
+        { kana: "マ", romaji: "ma", group: "KATAKANA • SEION" },
+        { kana: "ミ", romaji: "mi", group: "KATAKANA • SEION" },
+        { kana: "ム", romaji: "mu", group: "KATAKANA • SEION" },
+        { kana: "メ", romaji: "me", group: "KATAKANA • SEION" },
+        { kana: "モ", romaji: "mo", group: "KATAKANA • SEION" },
+        { kana: "ヤ", romaji: "ya", group: "KATAKANA • SEION" },
+        { kana: "ユ", romaji: "yu", group: "KATAKANA • SEION" },
+        { kana: "ヨ", romaji: "yo", group: "KATAKANA • SEION" },
+        { kana: "ラ", romaji: "ra", group: "KATAKANA • SEION" },
+        { kana: "リ", romaji: "ri", group: "KATAKANA • SEION" },
+        { kana: "ル", romaji: "ru", group: "KATAKANA • SEION" },
+        { kana: "レ", romaji: "re", group: "KATAKANA • SEION" },
+        { kana: "ロ", romaji: "ro", group: "KATAKANA • SEION" },
+        { kana: "ワ", romaji: "wa", group: "KATAKANA • SEION" },
+        { kana: "ヲ", romaji: "wo", group: "KATAKANA • SEION" },
+        { kana: "ン", romaji: "n", group: "KATAKANA • SEION" },
+
+        // Dakuon & Handakuon (25)
+        { kana: "ガ", romaji: "ga", group: "KATAKANA • DAKUON" },
+        { kana: "ギ", romaji: "gi", group: "KATAKANA • DAKUON" },
+        { kana: "グ", romaji: "gu", group: "KATAKANA • DAKUON" },
+        { kana: "ゲ", romaji: "ge", group: "KATAKANA • DAKUON" },
+        { kana: "ゴ", romaji: "go", group: "KATAKANA • DAKUON" },
+        { kana: "ザ", romaji: "za", group: "KATAKANA • DAKUON" },
+        { kana: "ジ", romaji: "ji", group: "KATAKANA • DAKUON" },
+        { kana: "ズ", romaji: "zu", group: "KATAKANA • DAKUON" },
+        { kana: "ゼ", romaji: "ze", group: "KATAKANA • DAKUON" },
+        { kana: "ゾ", romaji: "zo", group: "KATAKANA • DAKUON" },
+        { kana: "ダ", romaji: "da", group: "KATAKANA • DAKUON" },
+        { kana: "ヂ", romaji: "ji", group: "KATAKANA • DAKUON" },
+        { kana: "ヅ", romaji: "zu", group: "KATAKANA • DAKUON" },
+        { kana: "デ", romaji: "de", group: "KATAKANA • DAKUON" },
+        { kana: "ド", romaji: "do", group: "KATAKANA • DAKUON" },
+        { kana: "バ", romaji: "ba", group: "KATAKANA • DAKUON" },
+        { kana: "ビ", romaji: "bi", group: "KATAKANA • DAKUON" },
+        { kana: "ブ", romaji: "bu", group: "KATAKANA • DAKUON" },
+        { kana: "ベ", romaji: "be", group: "KATAKANA • DAKUON" },
+        { kana: "ボ", romaji: "bo", group: "KATAKANA • DAKUON" },
+        { kana: "パ", romaji: "pa", group: "KATAKANA • HANDAKUON" },
+        { kana: "ピ", romaji: "pi", group: "KATAKANA • HANDAKUON" },
+        { kana: "プ", romaji: "pu", group: "KATAKANA • HANDAKUON" },
+        { kana: "ペ", romaji: "pe", group: "KATAKANA • HANDAKUON" },
+        { kana: "ポ", romaji: "po", group: "KATAKANA • HANDAKUON" },
+
+        // Yoon (36)
+        { kana: "キャ", romaji: "kya", group: "KATAKANA • YOON" },
+        { kana: "キュ", romaji: "kyu", group: "KATAKANA • YOON" },
+        { kana: "キョ", romaji: "kyo", group: "KATAKANA • YOON" },
+        { kana: "シャ", romaji: "sha", group: "KATAKANA • YOON" },
+        { kana: "シュ", romaji: "shu", group: "KATAKANA • YOON" },
+        { kana: "ショ", romaji: "sho", group: "KATAKANA • YOON" },
+        { kana: "チャ", romaji: "cha", group: "KATAKANA • YOON" },
+        { kana: "チュ", romaji: "chu", group: "KATAKANA • YOON" },
+        { kana: "チョ", romaji: "cho", group: "KATAKANA • YOON" },
+        { kana: "ニャ", romaji: "nya", group: "KATAKANA • YOON" },
+        { kana: "ニュ", romaji: "nyu", group: "KATAKANA • YOON" },
+        { kana: "ニョ", romaji: "nyo", group: "KATAKANA • YOON" },
+        { kana: "ヒャ", romaji: "hya", group: "KATAKANA • YOON" },
+        { kana: "ヒュ", romaji: "hyu", group: "KATAKANA • YOON" },
+        { kana: "ヒョ", romaji: "hyo", group: "KATAKANA • YOON" },
+        { kana: "ミャ", romaji: "mya", group: "KATAKANA • YOON" },
+        { kana: "ミュ", romaji: "myu", group: "KATAKANA • YOON" },
+        { kana: "ミョ", romaji: "myo", group: "KATAKANA • YOON" },
+        { kana: "リャ", romaji: "rya", group: "KATAKANA • YOON" },
+        { kana: "リュ", romaji: "ryu", group: "KATAKANA • YOON" },
+        { kana: "リョ", romaji: "ryo", group: "KATAKANA • YOON" },
+        { kana: "ギャ", romaji: "gya", group: "KATAKANA • YOON" },
+        { kana: "ギュ", romaji: "gyu", group: "KATAKANA • YOON" },
+        { kana: "ギョ", romaji: "gyo", group: "KATAKANA • YOON" },
+        { kana: "ジャ", romaji: "ja", group: "KATAKANA • YOON" },
+        { kana: "ジュ", romaji: "ju", group: "KATAKANA • YOON" },
+        { kana: "ジョ", romaji: "jo", group: "KATAKANA • YOON" },
+        { kana: "ヂャ", romaji: "ja", group: "KATAKANA • YOON" },
+        { kana: "ヂュ", romaji: "ju", group: "KATAKANA • YOON" },
+        { kana: "ヂョ", romaji: "jo", group: "KATAKANA • YOON" },
+        { kana: "ビャ", romaji: "bya", group: "KATAKANA • YOON" },
+        { kana: "ビュ", romaji: "byu", group: "KATAKANA • YOON" },
+        { kana: "ビョ", romaji: "byo", group: "KATAKANA • YOON" },
+        { kana: "ピャ", romaji: "pya", group: "KATAKANA • YOON" },
+        { kana: "ピュ", romaji: "pyu", group: "KATAKANA • YOON" },
+        { kana: "ピョ", romaji: "pyo", group: "KATAKANA • YOON" }
+      ];
+
+      const MIXED_DATA = HIRAGANA_DATA.concat(KATAKANA_DATA);
+
+      const MODE_LABELS = {
+        hiragana: "ひらがな (Hiragana)",
+        katakana: "かたかな (Katakana)",
+        mixed: "ひらがな + かたかな"
+      };
+
+      // ==================== STATE APLIKASI ====================
+      let currentMode = "hiragana";
+      let currentFont = "ud";
+      let questions = [];
+      let currentIndex = 0;
+      let score = 0;
+      let mistakes = [];
+      let isAnswering = false;
+      let nextStepTimer = null;
+
+      // ==================== DOM REFERENCES ====================
+      const screenStart = document.getElementById("screen-start");
+      const screenQuiz = document.getElementById("screen-quiz");
+      const screenResult = document.getElementById("screen-result");
+
+      const quizModeBadge = document.getElementById("quiz-mode-badge");
+      const quizCounter = document.getElementById("quiz-counter");
+      const quizScore = document.getElementById("quiz-score");
+      const quizProgress = document.getElementById("quiz-progress");
+      const kanaDisplay = document.getElementById("kana-display");
+      const optionsGrid = document.getElementById("options-grid");
+
+      const resultBadge = document.getElementById("result-badge");
+      const resultHeading = document.getElementById("result-heading");
+      const resultModeName = document.getElementById("result-mode-name");
+      const finalScore = document.getElementById("final-score");
+      const finalAccuracy = document.getElementById("final-accuracy");
+      const mistakesSection = document.getElementById("mistakes-section");
+      const mistakeCount = document.getElementById("mistake-count");
+      const mistakesList = document.getElementById("mistakes-list");
+
+      // ==================== HELPER FUNCTIONS ====================
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function clearPendingTimer() {
+        if (nextStepTimer !== null) {
+          clearTimeout(nextStepTimer);
+          nextStepTimer = null;
+        }
+      }
+
+      function releaseFocus() {
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+      }
+
+      function showScreen(target) {
+        screenStart.classList.add("hidden");
+        screenQuiz.classList.add("hidden");
+        screenResult.classList.add("hidden");
+        target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function getPoolForMode(mode) {
+        if (mode === "hiragana") return HIRAGANA_DATA;
+        if (mode === "katakana") return KATAKANA_DATA;
+        return MIXED_DATA;
+      }
+
+      function generateOptions(correctItem, pool) {
+        const usedRomaji = new Set([correctItem.romaji]);
+        const choices = [correctItem.romaji];
+        const shuffledPool = shuffleArray(pool);
+
+        for (let i = 0; i < shuffledPool.length; i++) {
+          const candidateRomaji = shuffledPool[i].romaji;
+          if (!usedRomaji.has(candidateRomaji)) {
+            usedRomaji.add(candidateRomaji);
+            choices.push(candidateRomaji);
+            if (choices.length === OPTIONS_PER_QUESTION) break;
+          }
+        }
+
+        return shuffleArray(choices);
+      }
+
+      function applyFontStyle(fontKey) {
+        currentFont = fontKey;
+        kanaDisplay.classList.remove("font-ud", "font-textbook", "font-mincho");
+        kanaDisplay.classList.add("font-" + fontKey);
+
+        document.querySelectorAll(".font-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.font === fontKey);
+        });
+      }
+
+      // ==================== QUIZ FLOW ====================
+      function startQuiz(mode) {
+        clearPendingTimer();
+        releaseFocus();
+
+        currentMode = mode;
+        const pool = getPoolForMode(mode);
+
+        // Ambil 45 soal unik secara acak
+        questions = shuffleArray(pool).slice(0, TOTAL_QUESTIONS);
+        currentIndex = 0;
+        score = 0;
+        mistakes = [];
+        isAnswering = false;
+
+        quizModeBadge.textContent = MODE_LABELS[mode];
+        quizScore.textContent = "0";
+        applyFontStyle(currentFont);
+
+        showScreen(screenQuiz);
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        releaseFocus();
+        isAnswering = false;
+
+        const currentQ = questions[currentIndex];
+        const pool = getPoolForMode(currentMode);
+        const options = generateOptions(currentQ, pool);
+
+        quizCounter.textContent = "Soal " + (currentIndex + 1) + " / " + TOTAL_QUESTIONS;
+        quizScore.textContent = String(score);
+        quizProgress.style.width = ((currentIndex / TOTAL_QUESTIONS) * 100) + "%";
+
+        kanaDisplay.textContent = currentQ.kana;
+
+        // Buat ulang tombol baru setiap soal agar iOS tidak menahan state :hover/:focus lama
+        optionsGrid.innerHTML = "";
+        options.forEach(function (romajiOption) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = romajiOption;
+          btn.dataset.value = romajiOption;
+
+          btn.addEventListener("click", function () {
+            handleAnswer(btn, romajiOption);
+          });
+
+          optionsGrid.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(selectedBtn, selectedRomaji) {
+        if (isAnswering) return;
+        isAnswering = true;
+        releaseFocus();
+
+        const currentQ = questions[currentIndex];
+        const isCorrect = selectedRomaji === currentQ.romaji;
+        const allButtons = optionsGrid.querySelectorAll(".option-btn");
+
+        if (isCorrect) {
+          score += 1;
+          quizScore.textContent = String(score);
+        } else {
+          mistakes.push({
+            kana: currentQ.kana,
+            chosen: selectedRomaji,
+            correct: currentQ.romaji
+          });
+        }
+
+        allButtons.forEach(function (btn) {
+          btn.disabled = true;
+          const val = btn.dataset.value;
+
+          if (val === currentQ.romaji) {
+            btn.classList.add("is-correct");
+          } else if (btn === selectedBtn && !isCorrect) {
+            btn.classList.add("is-wrong");
+          } else {
+            btn.classList.add("is-dimmed");
+          }
+        });
+
+        quizProgress.style.width = (((currentIndex + 1) / TOTAL_QUESTIONS) * 100) + "%";
+
+        nextStepTimer = setTimeout(function () {
+          currentIndex += 1;
+          if (currentIndex < TOTAL_QUESTIONS) {
+            renderQuestion();
+          } else {
+            showResults();
+          }
+        }, isCorrect ? 520 : 850);
+      }
+
+      function showResults() {
+        clearPendingTimer();
+        releaseFocus();
+
+        const accuracy = Math.round((score / TOTAL_QUESTIONS) * 100);
+        resultModeName.textContent = "Mode: " + MODE_LABELS[currentMode];
+        finalScore.textContent = score + " / " + TOTAL_QUESTIONS;
+        finalAccuracy.textContent = accuracy + "%";
+
+        if (accuracy === 100) {
+          resultBadge.textContent = "🏆 Sempurna!";
+          resultHeading.textContent = "Luar Biasa!";
+        } else if (accuracy >= 80) {
+          resultBadge.textContent = "🎉 Hebat!";
+          resultHeading.textContent = "Penguasaan Sangat Bagus!";
+        } else if (accuracy >= 60) {
+          resultBadge.textContent = "👍 Cukup Baik";
+          resultHeading.textContent = "Terus Berlatih Agar Makin Lancar!";
+        } else {
+          resultBadge.textContent = "📚 Tetap Semangat";
+          resultHeading.textContent = "Ayo Ulangi dan Hafalkan Lagi!";
+        }
+
+        mistakesList.innerHTML = "";
+        if (mistakes.length > 0) {
+          mistakesSection.classList.remove("hidden");
+          mistakeCount.textContent = String(mistakes.length);
+
+          mistakes.forEach(function (item) {
+            const row = document.createElement("div");
+            row.className = "mistake-row";
+
+            const kanaSpan = document.createElement("span");
+            kanaSpan.className = "mistake-kana font-" + currentFont;
+            kanaSpan.textContent = item.kana;
+
+            const detailDiv = document.createElement("div");
+            detailDiv.className = "mistake-detail";
+
+            const wrongSpan = document.createElement("span");
+            wrongSpan.className = "tag-wrong";
+            wrongSpan.textContent = item.chosen;
+
+            const rightSpan = document.createElement("span");
+            rightSpan.className = "tag-right";
+            rightSpan.textContent = item.correct;
+
+            detailDiv.appendChild(wrongSpan);
+            detailDiv.appendChild(rightSpan);
+            row.appendChild(kanaSpan);
+            row.appendChild(detailDiv);
+            mistakesList.appendChild(row);
+          });
+        } else {
+          mistakesSection.classList.add("hidden");
+        }
+
+        showScreen(screenResult);
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      document.querySelectorAll(".mode-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          startQuiz(card.dataset.mode);
+        });
+      });
+
+      document.querySelectorAll(".font-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          releaseFocus();
+          applyFontStyle(btn.dataset.font);
+        });
+      });
+
+      document.getElementById("btn-back-menu").addEventListener("click", function () {
+        clearPendingTimer();
+        releaseFocus();
+        showScreen(screenStart);
+      });
+
+      document.getElementById("btn-retry").addEventListener("click", function () {
+        startQuiz(currentMode);
+      });
+
+      document.getElementById("btn-home").addEventListener("click", function () {
+        clearPendingTimer();
+        releaseFocus();
+        showScreen(screenStart);
+      });
+    })();
+  </script>
+</body>
+</html>
